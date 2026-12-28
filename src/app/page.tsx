@@ -11,6 +11,7 @@ import {
   Presentation,
 } from "lucide-react";
 import { Hero } from "@/components/hero";
+import { Illustration } from "@/components/illustration";
 import { StructuredData } from "@/components/structured-data";
 import { pageMetadata } from "@/lib/seo";
 
@@ -123,13 +124,7 @@ export default function Home() {
               View training programmes <ArrowRight />
             </Link>
           </div>
-          <Image
-            src="/workshop.webp"
-            width={720}
-            height={500}
-            alt="Illustration of a training workshop"
-            sizes="(max-width: 960px) 90vw, 45vw"
-          />
+          <Illustration name="workshop" />
         </div>
       </section>
       <section className="block wrap split">

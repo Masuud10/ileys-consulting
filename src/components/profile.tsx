@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Plus } from "lucide-react";
 import { StructuredData } from "./structured-data";
+import { Illustration } from "./illustration";
 import { pages, type SitePath } from "@/lib/seo";
 
 export function Page({
@@ -19,19 +20,23 @@ export function Page({
   children: React.ReactNode;
   next?: string[];
 }) {
+  const image = pages[path].image;
   return (
     <>
       <StructuredData path={path} />
-      <section className="banner">
-        <Image
-          className="scene"
-          src={"/" + pages[path].image + ".webp"}
-          fill
-          alt=""
-          preload
-          sizes="100vw"
-        />
+      <section className={image === "coast" ? "banner" : "banner illustrated"}>
+        {image === "coast" && (
+          <Image
+            className="scene"
+            src={"/" + pages[path].image + ".webp"}
+            fill
+            alt=""
+            preload
+            sizes="100vw"
+          />
+        )}
         <div className="wrap">
+          {image !== "coast" && <Illustration name={image} preload />}
           <div className="eyebrow">{label}</div>
           <h1>{title}</h1>
           <p>{intro}</p>

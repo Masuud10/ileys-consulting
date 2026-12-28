@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Illustration } from "./illustration";
 import { ArrowRight, ArrowLeft, Download } from "lucide-react";
 const slides = [
   [
@@ -31,22 +32,30 @@ const slides = [
     "Where we work",
     "/regions",
   ],
-];
+] as const;
 export function Hero() {
   const [index, setIndex] = useState(0);
   const [photo, label, title, accent, copy, cta, url] = slides[index];
   return (
-    <section className="hero" aria-label="ILEYS highlights">
-      <Image
-        className="scene"
-        key={photo}
-        src={"/" + photo + ".webp"}
-        alt=""
-        fill
-        preload={index === 0}
-        sizes="100vw"
-      />
+    <section
+      className={photo === "coast" ? "hero" : "hero illustrated"}
+      aria-label="ILEYS highlights"
+    >
+      {photo === "coast" && (
+        <Image
+          className="scene"
+          key={photo}
+          src={"/" + photo + ".webp"}
+          alt=""
+          fill
+          preload={index === 0}
+          sizes="100vw"
+        />
+      )}
       <div className="wrap heroInner">
+        {photo !== "coast" && (
+          <Illustration name={photo} preload={index === 0} />
+        )}
         <div aria-live="polite">
           <div className="eyebrow">{label}</div>
           <h1>

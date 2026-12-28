@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { illustrations } from "./illustrations";
 
 export const origin = "https://ileysconsulting.com";
 export const siteName = "ILEYS";
@@ -75,11 +76,13 @@ export const pages = {
 
 export type SitePath = keyof typeof pages;
 
-const imageAlt = {
-  field:
-    "Illustration of a Somali field researcher speaking with a pastoralist",
-  workshop: "Illustration of participants in a data analysis workshop",
-  coast: "Illustration of the Mogadishu coastline",
+const imageDetails = {
+  ...illustrations,
+  coast: {
+    width: 1983,
+    height: 793,
+    alt: "Illustration of the Mogadishu coastline",
+  },
 };
 
 export function pageMetadata(path: SitePath): Metadata {
@@ -88,9 +91,7 @@ export function pageMetadata(path: SitePath): Metadata {
   const images = [
     {
       url: origin + "/" + image + ".webp",
-      width: 1983,
-      height: 793,
-      alt: imageAlt[image],
+      ...imageDetails[image],
     },
   ];
   return {
