@@ -11,6 +11,10 @@ import {
   Presentation,
 } from "lucide-react";
 import { Hero } from "@/components/hero";
+import { StructuredData } from "@/components/structured-data";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("/");
 
 const stats = [
   ["10+", "Years of combined experience"],
@@ -38,6 +42,7 @@ const services = [
 export default function Home() {
   return (
     <>
+      <StructuredData path="/" />
       <Hero />
       <div className="stats wrap">
         {stats.map(([value, label], i) => {
@@ -57,7 +62,7 @@ export default function Home() {
         <div className="wrap">
           <div className="eyebrow">What we do</div>
           <div className="heading">
-            <h2>Our services</h2>
+            <h2>Research, training &amp; consulting</h2>
             <Link href="/services">
               All services <ArrowRight />
             </Link>
@@ -82,7 +87,7 @@ export default function Home() {
           src="/coast.webp"
           width={720}
           height={500}
-          unoptimized
+          sizes="(max-width: 960px) 90vw, 45vw"
           alt="Illustration of the Mogadishu coastline"
         />
         <div>
@@ -90,8 +95,9 @@ export default function Home() {
           <h2>Rooted in the Horn of Africa</h2>
           <p>
             Founded in Somalia in 2015, ILEYS brings local researchers and
-            technical advisers together. Our teams work in cities, pastoralist
-            corridors and communities affected by displacement.
+            technical advisers together. From Mogadishu, we coordinate fieldwork
+            across Somalia, Kenya, Ethiopia, South Sudan and Djibouti, including
+            pastoralist corridors and communities affected by displacement.
           </p>
           <div className="actions">
             <Link href="/about">
@@ -122,7 +128,7 @@ export default function Home() {
             width={720}
             height={500}
             alt="Illustration of a training workshop"
-            unoptimized
+            sizes="(max-width: 960px) 90vw, 45vw"
           />
         </div>
       </section>

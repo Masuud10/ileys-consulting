@@ -453,15 +453,25 @@ summary::-webkit-details-marker {
 details[open] svg {
   transform: rotate(45deg);
 }
+.differences {
+  padding-left: 1.4rem;
+  max-width: 880px;
+}
+.differences li::marker {
+  color: #bd7100;
+}
+.differences strong {
+  color: var(--ink);
+}
 .figure {
-  display: block;
-  margin-bottom: 60px;
+  margin: 0 auto 60px;
+  max-width: 1000px;
+  text-align: right;
 }
 .figure img {
   display: block;
   width: 100%;
   height: auto;
-  max-width: 900px;
   margin: 0 auto 12px;
 }
 form {

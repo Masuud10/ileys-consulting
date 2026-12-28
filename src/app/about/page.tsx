@@ -1,6 +1,9 @@
 import { Page, List } from "@/components/profile";
 
-export const metadata = { title: "About ILEYS" };
+import { pageMetadata } from "@/lib/seo";
+
+const path = "/about";
+export const metadata = pageMetadata(path);
 
 export default function Profile() {
   return (
@@ -8,7 +11,7 @@ export default function Profile() {
       label="Our story"
       title="About ILEYS"
       intro="We founded ILEYS in Somalia in 2015 to bring the day-to-day realities of communities into policy and programme decisions."
-      photo="coast"
+      path={path}
       next={["Regional footprint", "/regions"]}
     >
       <section>

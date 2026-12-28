@@ -1,6 +1,9 @@
 import { Page, List, Figure } from "@/components/profile";
 
-export const metadata = { title: "Partners & clients" };
+import { pageMetadata } from "@/lib/seo";
+
+const path = "/partners";
+export const metadata = pageMetadata(path);
 
 export default function Profile() {
   return (
@@ -8,7 +11,7 @@ export default function Profile() {
       label="Our network"
       title="Partners & clients"
       intro="Our network includes government institutions, UN agencies, humanitarian organizations, local NGOs and research consultancies."
-      photo="coast"
+      path={path}
     >
       <Figure
         name="partners"

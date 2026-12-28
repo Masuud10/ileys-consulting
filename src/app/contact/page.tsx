@@ -1,13 +1,16 @@
 import { Page } from "@/components/profile";
 import { Enquiry } from "@/components/enquiry";
-export const metadata = { title: "Contact us" };
+import { pageMetadata } from "@/lib/seo";
+
+const path = "/contact";
+export const metadata = pageMetadata(path);
 export default function Contact() {
   return (
     <Page
       label="Get in touch"
-      title="Contact us"
+      title="Contact ILEYS"
       intro="Tell us where you work, the question you need to answer and when you need the results."
-      photo="coast"
+      path={path}
       next={["Our services", "/services"]}
     >
       <section className="split">

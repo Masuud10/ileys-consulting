@@ -1,13 +1,15 @@
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-export const metadata = {
-  title: {
-    default: "ILEYS | Research, Training & Consulting",
-    template: "%s | ILEYS",
-  },
-  description:
-    "Field research, independent monitoring, training and strategic consulting across Somalia, Kenya, Ethiopia, South Sudan and Djibouti.",
+import type { Metadata } from "next";
+import { origin, preview } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(origin),
+  robots: preview
+    ? { index: false, follow: false }
+    : { index: true, follow: true, "max-image-preview": "large" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   icons: { icon: "/sun.png" },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {

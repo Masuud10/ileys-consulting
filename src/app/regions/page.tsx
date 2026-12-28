@@ -1,14 +1,17 @@
 import { Page, List, Figure } from "@/components/profile";
 
-export const metadata = { title: "Regional footprint" };
+import { pageMetadata } from "@/lib/seo";
+
+const path = "/regions";
+export const metadata = pageMetadata(path);
 
 export default function Profile() {
   return (
     <Page
       label="Where we work"
       title="Regional footprint"
-      intro="Our Mogadishu headquarters coordinates research and training across five countries in the Horn of Africa."
-      photo="coast"
+      intro="Our Mogadishu headquarters coordinates research and training in Somalia, Kenya, Ethiopia, South Sudan and Djibouti."
+      path={path}
       next={["Our approach", "/approach"]}
     >
       <Figure

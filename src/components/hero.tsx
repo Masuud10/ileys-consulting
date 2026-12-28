@@ -9,7 +9,7 @@ const slides = [
     "Research, training & consulting",
     "Evidence that drives",
     "lasting change.",
-    "We help governments, humanitarian agencies and development partners make informed decisions across the Horn of Africa.",
+    "ILEYS helps governments and NGOs across the Horn of Africa evaluate programmes, verify aid delivery and train field teams.",
     "Explore services",
     "/services",
   ],
@@ -43,8 +43,8 @@ export function Hero() {
         src={"/" + photo + ".webp"}
         alt=""
         fill
-        priority
-        unoptimized
+        preload={index === 0}
+        sizes="100vw"
       />
       <div className="wrap heroInner">
         <div aria-live="polite">

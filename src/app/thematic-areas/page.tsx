@@ -1,6 +1,9 @@
-import { Page, List } from "@/components/profile";
+import { Page, List, Figure } from "@/components/profile";
 
-export const metadata = { title: "Thematic areas & sectors" };
+import { pageMetadata } from "@/lib/seo";
+
+const path = "/thematic-areas";
+export const metadata = pageMetadata(path);
 
 export default function Profile() {
   return (
@@ -8,9 +11,13 @@ export default function Profile() {
       label="Areas of expertise"
       title="Thematic areas & sectors"
       intro="Four themes connect our work across 16 technical sectors, from food security to digital public infrastructure."
-      photo="field"
+      path={path}
       next={["Our services", "/services"]}
     >
+      <Figure
+        name="thematic-sectors"
+        alt="Four ILEYS thematic pillars and the 16 priority technical sectors listed below"
+      />
       <List
         title="Thematic areas"
         items={[

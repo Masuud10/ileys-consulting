@@ -1,14 +1,17 @@
 import { Page, List, Figure } from "@/components/profile";
 
-export const metadata = { title: "Governance" };
+import { pageMetadata } from "@/lib/seo";
+
+const path = "/governance";
+export const metadata = pageMetadata(path);
 
 export default function Profile() {
   return (
     <Page
       label="About ILEYS"
-      title="Governance"
+      title="Leadership & governance"
       intro="Our management structure connects executive oversight, independent quality assurance and country-level field coordination."
-      photo="workshop"
+      path={path}
       next={["Partners & clients", "/partners"]}
     >
       <Figure

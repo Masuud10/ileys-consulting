@@ -1,6 +1,9 @@
 import { Page, List } from "@/components/profile";
 
-export const metadata = { title: "Sample reports" };
+import { pageMetadata } from "@/lib/seo";
+
+const path = "/work";
+export const metadata = pageMetadata(path);
 
 export default function Profile() {
   return (
@@ -8,7 +11,7 @@ export default function Profile() {
       label="Selected work"
       title="Sample reports"
       intro="These examples illustrate the kinds of assignments and deliverables our teams can prepare. Contact us to request relevant references."
-      photo="field"
+      path={path}
       next={["Partners & clients", "/partners"]}
     >
       <List

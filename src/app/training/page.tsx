@@ -1,15 +1,22 @@
-import { Page, List } from "@/components/profile";
+import { Page, List, Figure } from "@/components/profile";
 
-export const metadata = { title: "Practical training" };
+import { pageMetadata } from "@/lib/seo";
+
+const path = "/training";
+export const metadata = pageMetadata(path);
 
 export default function Profile() {
   return (
     <Page
       label="Capacity building"
       title="Practical training"
-      intro="Researchers, analysts and project managers teach courses built around the challenges participants face at work."
-      photo="workshop"
+      intro="Our researchers and project managers teach monitoring, evaluation, accountability and learning (MEAL), data analysis and leadership for humanitarian and development teams."
+      path={path}
     >
+      <Figure
+        name="training-pillars"
+        alt="Five ILEYS training pillars covering organizational effectiveness, project management and MEAL, leadership, research skills and data reporting"
+      />
       <List
         title="Training programmes"
         items={[

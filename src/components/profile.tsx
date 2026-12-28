@@ -1,32 +1,35 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Plus } from "lucide-react";
+import { StructuredData } from "./structured-data";
+import { pages, type SitePath } from "@/lib/seo";
 
 export function Page({
   label,
   title,
   intro,
-  photo = "field",
+  path,
   children,
   next = ["Contact us", "/contact"],
 }: {
   label: string;
   title: string;
   intro: string;
-  photo?: string;
+  path: SitePath;
   children: React.ReactNode;
   next?: string[];
 }) {
   return (
     <>
+      <StructuredData path={path} />
       <section className="banner">
         <Image
           className="scene"
-          src={"/" + photo + ".webp"}
+          src={"/" + pages[path].image + ".webp"}
           fill
           alt=""
-          priority
-          unoptimized
+          preload
+          sizes="100vw"
         />
         <div className="wrap">
           <div className="eyebrow">{label}</div>
@@ -80,12 +83,33 @@ export function List({
     </section>
   );
 }
-export function Figure({ name, alt }: { name: string; alt: string }) {
+
+const figureSizes = {
+  "institutional-guarantee": [1280, 720],
+  region: [1662, 744],
+  "training-pillars": [1781, 1072],
+  "thematic-sectors": [1587, 1432],
+  "delivery-cycle": [1690, 1133],
+  "merl-methodology": [1780, 1354],
+  governance: [1729, 1438],
+  partners: [1745, 1251],
+} as const;
+
+export function Figure({
+  name,
+  alt,
+}: {
+  name: keyof typeof figureSizes;
+  alt: string;
+}) {
   const src = "/" + name + ".jpeg";
+  const [width, height] = figureSizes[name];
   return (
-    <a className="figure" href={src} target="_blank" rel="noopener">
-      <Image src={src} width={1600} height={900} alt={alt} unoptimized />
-      View full size ↗
-    </a>
+    <figure className="figure">
+      <a href={src} target="_blank" rel="noopener">
+        <Image src={src} width={width} height={height} alt={alt} unoptimized />
+        View full size ↗
+      </a>
+    </figure>
   );
 }

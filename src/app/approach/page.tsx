@@ -1,16 +1,23 @@
-import { Page, List } from "@/components/profile";
+import { Page, List, Figure } from "@/components/profile";
 
-export const metadata = { title: "Our approach" };
+import { pageMetadata } from "@/lib/seo";
+
+const path = "/approach";
+export const metadata = pageMetadata(path);
 
 export default function Profile() {
   return (
     <Page
       label="How we work"
-      title="Our approach"
+      title="Our research approach"
       intro="We design tools with our partners, train local field teams and check our findings with the communities affected."
-      photo="field"
+      path={path}
       next={["Sample reports", "/work"]}
     >
+      <Figure
+        name="delivery-cycle"
+        alt="ILEYS 7-Step Delivery Cycle from inception to actionable reporting and learning, centred on co-creation and local impact"
+      />
       <List
         title="Seven steps to delivery"
         items={[
@@ -45,21 +52,55 @@ export default function Profile() {
         ]}
       />
       <section>
-        <h2>What makes ILEYS different</h2>
-        <p>
-          Local supervisors, researchers and enumerators can mobilize quickly in
-          fragile, drought-affected and hard-to-reach districts. Teams plan
-          stakeholder engagement, check-ins and first aid before deployment.
-          They obtain informed consent, protect respondent data and review
-          errors in daily debriefs.
-        </p>
-        <p>
-          Our quality controls include logic audits and digital verification of
-          all records, accompanied fieldwork for 20% of visits and field
-          back-checks for 30%. We pair findings with coaching and advisory
-          support.
-        </p>
+        <h2>What Makes ILEYS Different</h2>
+        <ul className="differences">
+          <li>
+            <p>
+              <strong>
+                Deep Horn of Africa Roots &amp; Rapid Mobilization:
+              </strong>{" "}
+              With over 1 0 years of combined experience and locally embedded
+              networks across Somalia, Kenya, Ethiopia, South Sudan, and
+              Djibouti, we can quickly activate trained supervisors, qualitative
+              researchers, and enumerators who know the terrain and languages
+              firsthand.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Proven Ability in Hard-to-Reach Contexts:</strong> Our
+              teams operate safely and effectively in fragile, drought-affected,
+              and security-constrained areas where remote firms struggle to
+              maintain consistent access or data quality.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Strong Duty of Care &amp; Quality Assurance:</strong>{" "}
+              Every field deployment follows clear risk-management
+              protocols—covering stakeholder engagement, real-time
+              tracking/check-ins, first-aid readiness, informed consent, and
+              respondent data protection. Back-end data checks use GPS-enabled
+              KoBoCollect/ODK tools and daily supervisor debriefs to catch
+              errors before leaving the field.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>
+                Dual Strength in Evidence &amp; Capacity Building:
+              </strong>{" "}
+              Unlike pure data-collection vendors, we leave institutions
+              stronger than we found them—pairing rigorous research with
+              customized training and practical advisory support.
+            </p>
+          </li>
+        </ul>
       </section>
+      <Figure
+        name="merl-methodology"
+        alt="ILEYS research and MERL methodology pillars with 100% logic audits, 20% accompanied fieldwork, 100% digital verification and 30% field back-checks"
+      />
       <List
         title="Research & MERL methodology"
         items={[
